@@ -1,0 +1,6 @@
+#!/command/with-contenv sh
+SLAPD_DEBUG_LEVEL=${SLAPD_DEBUG_LEVEL:-0}
+exec /usr/sbin/slapd -d ${SLAPD_DEBUG_LEVEL} \
+    -u openldap -g openldap \
+    -h 'ldap:/// ldaps:/// ldapi:///' \
+    -F /etc/ldap/slapd.d

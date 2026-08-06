@@ -1,0 +1,5 @@
+#!/command/with-contenv sh
+SLAPD_BACKUP_CRON=${SLAPD_BACKUP_CRON:-0 0 * * *}
+
+echo "$SLAPD_BACKUP_CRON /etc/s6-overlay/scripts/backup.sh" > /etc/supercronic/crontabs
+exec supercronic -split-logs -no-reap /etc/supercronic/crontabs

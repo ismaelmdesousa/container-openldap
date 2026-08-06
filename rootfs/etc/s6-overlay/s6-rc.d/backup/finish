@@ -1,0 +1,2 @@
+#!/command/with-contenv sh
+echo "[backup/finish] backup service stopped (exit=$1 signal=$2)"

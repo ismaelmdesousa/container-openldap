@@ -1,0 +1,6 @@
+#!/command/with-contenv sh
+if [ "$1" -eq 0 ] || [ "$2" -eq 15 ]; then
+    exit 0
+fi
+echo "[slapd/finish] slapd morreu (exit=$1 signal=$2), finishing container..."
+kill 1
