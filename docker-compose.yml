@@ -1,0 +1,28 @@
+name: openldap
+
+services:
+  openldap:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    image: ismaelmdesousa/openldap:latest
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+    ports:
+      - "389:389"
+      - "636:636"
+    volumes:
+      - ./.deploy/data:/var/lib/ldap
+      - ./.deploy/config:/etc/ldap/slapd.d
+      - ./.deploy/backup:/var/openldap/backup
+
+networks:
+  openldap:
+    name: openldap
+    driver: bridge
